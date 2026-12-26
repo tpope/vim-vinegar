@@ -43,6 +43,12 @@ endfunction
 let g:netrw_sort_sequence = s:sort_sequence(&suffixes)
 
 function! s:opendir(cmd) abort
+  if bufname('%') =~# '^tarfile::'
+    echohl WarningMsg
+    echomsg 'Vinegar: Cannot browse inside a tar archive'
+    echohl None
+    return
+  endif
   let df = ','.s:dotfiles
   if expand('%:t')[0] ==# '.' && g:netrw_list_hide[-strlen(df):-1] ==# df
     let g:netrw_list_hide = g:netrw_list_hide[0 : -strlen(df)-1]
